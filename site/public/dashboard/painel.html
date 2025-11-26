@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snix Solutions - Painel de Controle</title>
+    <link rel="stylesheet" href="../painel.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+    
+    <nav class="dashboard-navbar">
+        <div class="navbar-left">
+            <a href="#" class="navbar-logo">S<span class="app-label">nix Solutions</span></a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="nav-link">Site Principal</a>
+            <a href="#" class="nav-link">Tutoriais</a> 
+            <a href="https://discord.gg/cGRpYxPy7r" target="_blank" class="nav-link">Discord</a>
+            
+            <div class="profile-dropdown">
+                </div>
+            
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <div class="dashboard-card bot-status-panel">
+            <div class="bot-info-main">
+                <div class="bot-avatar">
+                    <img id="bot-avatar-img" src="https://via.placeholder.com/50" alt="Bot Avatar" class="mini-bot-avatar">
+                </div>
+                <div class="bot-details">
+                    <h3 id="bot-name-display">
+                        Bot do Usuário
+                        <span id="bot-status-indicator" class="bot-status-indicator">
+                            <i id="bot-status-icon" class="fas fa-question-circle status-unknown"></i> 
+                            <span id="bot-status-text">Desconhecido</span>
+                        </span>
+                    </h3>
+                    <p class="app-id">ID do App: <span id="bot-app-id">...</span></p>
+                    <p class="last-action" id="last-action-time">Última Ação: Nenhuma</p>
+                    <p class="time-info uptime-info" id="uptime-info">Tempo Ligado: 0d 00:00:00</p>
+                </div>
+            </div>
+            
+            <div class="bot-controls">
+                <button class="btn-dashboard-control btn-primary" id="btn-turn-on">Ligar</button>
+                <button class="btn-dashboard-control btn-restart" id="btn-restart">Reiniciar</button>
+                <button class="btn-dashboard-control btn-desligar" id="btn-turn-off">Desligar</button>
+            </div>
+        </div>
+        
+        <div class="dashboard-tabs">
+            <a href="#" class="tab-item active" data-tab="config"><i class="fas fa-cog"></i> Configurações</a>
+            <a href="#" class="tab-item" data-tab="invite"><i class="fas fa-user-plus"></i> Convidar Bot</a>
+        </div>
+        
+        <div id="config-content" class="tab-content active">
+            <div class="dashboard-content-grid-single-column">
+                
+                <div class="card dashboard-card token-card">
+                    <div class="card-header">
+                        <span class="card-icon"><i class="fas fa-key"></i></span>
+                        <h3>Token do Discord</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-info">Insira e salve o token do seu bot para que o sistema possa iniciá-lo. O token será ocultado após salvar.</p>
+                        <div class="token-input-wrapper">
+                            <input type="password" id="bot-token-input" class="token-input" placeholder="Cole o token secreto do seu bot aqui...">
+                            <i class="fas fa-eye show-token"></i>
+                        </div>
+                        <button class="btn-dashboard-primary btn-update-token">Salvar Token</button>
+                    </div>
+                </div>
+                
+                <div class="card dashboard-card token-card">
+                    <div class="card-header">
+                        <span class="card-icon"><i class="fas fa-server"></i></span>
+                        <h3>ID do Servidor (Guild ID)</h3>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-info">Insira o ID do servidor principal onde o bot será usado. Isso é essencial para as configurações iniciais.</p>
+                        <div class="token-input-wrapper">
+                            <input type="text" id="guild-id-input" class="token-input" placeholder="Insira o ID do Servidor...">
+                            <i class="fas fa-save show-token" style="pointer-events: none;"></i> 
+                        </div>
+                        <button class="btn-dashboard-primary btn-update-guildid">Salvar ID</button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <div id="invite-content" class="tab-content">
+            <div class="card dashboard-card">
+                <div class="card-header">
+                    <span class="card-icon"><i class="fas fa-paper-plane"></i></span>
+                    <h3>Convidar o Bot</h3>
+                </div>
+                <div class="card-body">
+                    <div class="invite-bot-wrapper">
+                        <p class="loading-message">
+                            <i class="fas fa-spinner fa-spin"></i> 
+                            Aguardando o carregamento da URL de convite...
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <div id="notification-container" class="notification-container">
+        </div>
+
+    <script src="painel.js"></script>
+
+</body>
+</html>

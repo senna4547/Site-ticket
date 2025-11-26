@@ -1,0 +1,114 @@
+// --- Importações de Módulos ---
+// ⚠️ path DEVE vir primeiro para ser usado no require('dotenv').config()
+const path = require('path'); 
+// Carrega as variáveis de ambiente (.env)
+require('dotenv').config({ path: path.resolve(__dirname, '.env') }); 
+
+const express = require('express');
+const session = require('express-session');
+const passport = require('passport');
+const DiscordStrategy = require('passport-discord').Strategy;
+
+const app = express();
+const port = 3000;
+const host = 'localhost';
+
+const GUILD_ID = '1398484906610262116'; 
+// Adicionado guilds.join para o auto-join
+const discordScopes = ['identify', 'guilds', 'guilds.join'];
+
+// --- Configuração do Passport (Login) ---
+
+passport.serializeUser((user, done) => {
+    done(null, user); 
+});
+passport.deserializeUser((obj, done) => {
+    done(null, obj);
+});
+
+// Configura a estratégia de login do Discord
+passport.use(new DiscordStrategy({
+    clientID: process.env.DISCORD_CLIENT_ID,
+    clientSecret: process.env.DISCORD_CLIENT_SECRET,
+    // 📢 NOVO CALLBACK URL REGISTRADO NO DISCORD
+    callbackURL: `http://${host}:${port}/backend/routes/callback`, 
+    scope: discordScopes
+}, (accessToken, refreshToken, profile, done) => {
+    profile.accessToken = accessToken; 
+    profile.refreshToken = refreshToken;
+    return done(null, profile);
+}));
+
+// --- Configuração do Express/Sessão ---
+
+app.use(session({
+    secret: process.env.SESSION_SECRET, // Chave de segurança do .env
+    resave: false,
+    saveUninitialized: false
+}));
+
+app.use(passport.initialize());
+app.use(passport.session());
+
+// --- Rotas de Autenticação e Lógica de Auto-Join ---
+
+// 1. Rota de Login (Início): Inicia o fluxo OAuth2
+app.get('/auth/discord', passport.authenticate('discord', { scope: discordScopes }));
+
+// 2. Rota de Callback (Retorno do Discord): 
+//    ESTA ROTA É O CÓDIGO QUE VOCÊ PROCURA DENTRO DO SEU SERVIDOR.
+app.get('/backend/routes/callback', 
+    passport.authenticate('discord', {
+        failureRedirect: '/' 
+    }),
+    async (req, res) => {
+        // 🚨 Importação dinâmica de node-fetch (Corrige o erro ERR_REQUIRE_ESM)
+        const { default: fetch } = await import('node-fetch'); 
+
+        const userId = req.user.id;
+        const accessToken = req.user.accessToken;
+
+        try {
+            // LÓGICA DE AUTO-JOIN: Requisita ao Discord que adicione o membro
+            const apiResponse = await fetch(`https://discord.com/api/v10/guilds/${GUILD_ID}/members/${userId}`, {
+                method: 'PUT',
+                headers: {
+                    // Autorização usando o Token do SEU BOT
+                    'Authorization': `Bot ${process.env.DISCORD_BOT_TOKEN}`,
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    access_token: accessToken 
+                })
+            });
+
+            if (apiResponse.ok || apiResponse.status === 201 || apiResponse.status === 204) {
+                console.log(`✅ Usuário ${userId} adicionado/verificado no servidor.`);
+            } else {
+                console.error('⚠️ Falha ao adicionar usuário ao servidor:', apiResponse.status, await apiResponse.text());
+            }
+            
+        } catch (error) {
+            console.error('❌ Erro na requisição de auto-join:', error);
+        }
+
+        // Redireciona para o Painel
+        res.redirect('/dashboard/painel.html');
+    }
+);
+
+// 3. Rota de Logout
+app.get('/auth/logout', (req, res) => {
+    req.logout((err) => {
+        if (err) { return next(err); }
+        res.redirect('/');
+    });
+});
+
+// --- Servir Arquivos Estáticos ---
+const publicDir = path.join(__dirname, '../site/public');
+app.use(express.static(publicDir));
+
+app.listen(port, host, () => {
+    console.log(`✅ Servidor rodando: http://${host}:${port}`);
+});

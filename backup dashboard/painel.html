@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snix Solutions - Painel de Controle</title>
+    <link rel="stylesheet" href="../painel.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="dashboard-body">
+
+    
+    <nav class="dashboard-navbar">
+        <div class="navbar-left">
+            <a href="#" class="navbar-logo">S<span class="app-label">nix Solutions</span></a>
+        </div>
+        <div class="navbar-right">
+            <a href="index.html" class="nav-link">Site Principal</a>
+            <a href="#" class="nav-link">Tutoriais</a> 
+            <a href="https://discord.gg/cGRpYxPy7r" target="_blank" class="nav-link">Discord</a>
+            
+            <div class="profile-dropdown">
+                </div>
+            
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        
+        <div class="dashboard-card bot-status-panel">
+            <div class="bot-info-main">
+                <div class="bot-avatar">
+                    <img src="https://cdn.discordapp.com/attachments/1398678695685787698/1427104950756048907/image_4.png?ex=69172dce&is=6915dc4e&hm=35cac25cb19363e11d0371e49cbddf48365be4bd4e551d7fe7ca9f620330773b&" alt="Bot Avatar" class="mini-bot-avatar">
+                </div>
+                <div class="bot-details">
+                    <h3>TicketBot 
+                        <span class="bot-status-indicator">
+                            <i id="bot-status-icon" class="fas fa-spinner"></i>
+                            <span id="bot-status-text">Carregando...</span>
+                        </span>
+                    </h3>
+                    <p class="app-id">ID da Aplicação: 986976509296246844</p>
+                    <p class="last-action" id="last-action-time">Última Ação: Nenhuma</p>
+                </div>
+            </div>
+            <div class="bot-controls">
+                <button class="btn btn-primary" id="btn-turn-on"><i class="fas fa-play"></i> Ligar</button>
+                <button class="btn btn-danger" id="btn-turn-off"><i class="fas fa-power-off"></i> Desligar</button>
+                <button class="btn btn-secondary" id="btn-restart"><i class="fas fa-redo"></i> Reiniciar</button>
+            </div>
+        </div>
+
+        
+        <div class="dashboard-tabs">
+            <a href="#" class="tab-item active" data-tab="configuracoes"><i class="fas fa-cog"></i> Configurações</a>
+            <a href="#" class="tab-item" data-tab="servidores"><i class="fas fa-server"></i> Servidores</a>
+        </div>
+
+        <div id="configuracoes-content" class="tab-content active">
+            <div class="dashboard-content-grid-single-column">
+                
+                <div class="card dashboard-card token-card">
+                    <div class="card-header">
+                        <i class="fas fa-bolt card-icon"></i>
+                        <h3>Token do Bot</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="token-input-wrapper">
+                            <input type="password" class="token-input" id="bot-token-input" placeholder="Cole o novo token aqui">
+                            <i class="fas fa-eye token-toggle show-token"></i> 
+                        </div>
+                        <button class="btn-dashboard-primary btn-update-token">Atualizar Token</button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+
+        <div id="servidores-content" class="tab-content">
+            <div class="dashboard-content-grid-single-column">
+                <div class="card dashboard-card server-list-card">
+                    <div class="card-header">
+                        <i class="fas fa-server card-icon"></i>
+                        <h3>Meus Servidores</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="server-item">
+                            <img src="https://cdn.discordapp.com/icons/785834887309228032/a_23b32e6a928923a23b32e6a928923a23b32e6a928923a23b32e6a928923a23b32e6a928923a23b32e6a928923a23b32e6a928923a23b32e6a928923a23b32e6a928923a.png" alt="Server Icon" class="server-icon">
+                            <div class="server-details">
+                                <p class="server-name">Servidor Discord Oficial Snix</p>
+                                <p class="server-id">ID: 785834887309228032</p>
+                            </div>
+                            <button class="btn-dashboard-secondary">Gerenciar</button>
+                        </div>
+                        <p class="no-servers-message">Nenhum outro servidor encontrado. <a href="#">Adicionar Bot a mais servidores?</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Função para construir a URL do avatar do Discord
+        function getAvatarUrl(userId, avatarHash) {
+            if (!avatarHash) {
+                return 'https://discord.com/assets/f2c9b4e349257e5e04e93d1917f68de2.svg'; 
+            }
+            const isAnimated = avatarHash.startsWith('a_');
+            const format = isAnimated ? 'gif' : 'png';
+            return `https://cdn.discordapp.com/avatars/${userId}/${avatarHash}.${format}?size=128`;
+        }
+
+        // --- LÓGICA DE CONTROLE DO BOT ---
+        async function controlBot(action) {
+            const statusElement = document.getElementById('bot-status-text');
+            statusElement.textContent = 'Aguardando resposta...';
+            
+            try {
+                const response = await fetch('/api/bot/control', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: action })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    updateStatusDisplay(data.status);
+                } else {
+                    alert(`Erro: ${data.error || 'Ação falhou.'}`);
+                    fetchBotStatus(); 
+                }
+            } catch (error) {
+                console.error('Erro de conexão ao controlar o bot:', error);
+                alert('Erro de conexão com o servidor. Tente novamente.');
+                fetchBotStatus();
+            }
+        }
+
+        function updateStatusDisplay(status) {
+            const statusElement = document.getElementById('bot-status-text');
+            const botStatusIcon = document.getElementById('bot-status-icon');
+            const lastActionElement = document.getElementById('last-action-time');
+
+            statusElement.textContent = status.status;
+            lastActionElement.textContent = status.lastAction ? `Última Ação: ${status.lastAction}` : 'Nenhuma ação registrada.';
+
+            botStatusIcon.className = ''; 
+            botStatusIcon.classList.add('fas');
+            
+            if (status.status === 'Ligado') {
+                botStatusIcon.classList.add('fa-check-circle', 'status-online');
+            } else if (status.status === 'Desligado') {
+                botStatusIcon.classList.add('fa-times-circle', 'status-offline');
+            } else if (status.status === 'Reiniciando') {
+                botStatusIcon.classList.add('fa-sync-alt', 'status-restarting');
+            }
+            
+            if (status.status === 'Reiniciando') {
+                // Atualiza após 3.5 segundos (tempo simulado de reinício)
+                setTimeout(fetchBotStatus, 3500); 
+            }
+        }
+
+        async function fetchBotStatus() {
+            try {
+                const response = await fetch('/api/bot/status');
+                const data = await response.json();
+                if (data.success) {
+                    updateStatusDisplay(data.status);
+                } else {
+                    document.getElementById('bot-status-text').textContent = 'Erro ao carregar status';
+                    console.error('Falha ao obter status do bot:', data.error);
+                }
+            } catch (error) {
+                document.getElementById('bot-status-text').textContent = 'Erro de Conexão';
+                console.error('Erro de conexão:', error);
+            }
+        }
+        
+        // --- LÓGICA DO MENU DE PERFIL ---
+        async function loadUserProfile() {
+            const profileDropdownContainer = document.querySelector('.profile-dropdown');
+            
+            try {
+                const response = await fetch('/auth/user');
+                const user = await response.json();
+                
+                if (user.isLoggedIn) {
+                    profileDropdownContainer.innerHTML = `
+                        <img src="${getAvatarUrl(user.id, user.avatar)}" alt="${user.username}" class="user-avatar-only" id="user-avatar-btn">
+                        <div class="user-dropdown" id="user-dropdown-menu">
+                            <span class="username-display">Olá, ${user.username}!</span>
+                            <a href="index.html">
+                                <i class="fas fa-home"></i> Site Principal
+                            </a>
+                            <a href="/auth/logout" class="logout-link">
+                                <i class="fas fa-sign-out-alt"></i> Sair
+                            </a>
+                        </div>
+                    `;
+                    
+                    const avatarBtn = document.getElementById('user-avatar-btn');
+                    const dropdownMenu = document.getElementById('user-dropdown-menu');
+
+                    // Event listeners para abrir/fechar
+                    avatarBtn.addEventListener('click', (e) => {
+                        e.stopPropagation(); 
+                        dropdownMenu.classList.toggle('active');
+                        avatarBtn.classList.toggle('active');
+                    });
+                    
+                    document.addEventListener('click', (e) => {
+                        if (dropdownMenu.classList.contains('active') && !dropdownMenu.contains(e.target) && e.target !== avatarBtn) {
+                            dropdownMenu.classList.remove('active');
+                            avatarBtn.classList.remove('active');
+                        }
+                    });
+                }
+            } catch (e) {
+                console.error("Erro ao carregar perfil:", e);
+                // Mantém o placeholder se falhar
+                profileDropdownContainer.innerHTML = '<i class="fas fa-user-circle profile-icon"></i><i class="fas fa-chevron-down dropdown-arrow"></i>';
+            }
+        }
+
+        // --- FUNÇÕES DE INICIALIZAÇÃO ---
+        function initializeDashboard() {
+            loadUserProfile();
+            fetchBotStatus();
+
+            // Anexar Listeners aos Botões de Controle (usando os IDs do novo HTML)
+            document.getElementById('btn-turn-on').addEventListener('click', () => controlBot('turnOn'));
+            document.getElementById('btn-turn-off').addEventListener('click', () => controlBot('turnOff'));
+            document.getElementById('btn-restart').addEventListener('click', () => controlBot('restart'));
+        
+            // Funcionalidade para mostrar/esconder o token (mantida)
+            document.querySelector('.token-toggle').addEventListener('click', function() {
+                const tokenInput = document.getElementById('bot-token-input');
+                if (tokenInput.type === 'password') {
+                    tokenInput.type = 'text';
+                    this.classList.remove('fa-eye');
+                    this.classList.add('fa-eye-slash');
+                } else {
+                    tokenInput.type = 'password';
+                    this.classList.remove('fa-eye-slash');
+                    this.classList.add('fa-eye');
+                }
+            });
+            
+            // Funcionalidade de Abas (mantida)
+            document.querySelectorAll('.dashboard-tabs .tab-item').forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    document.querySelectorAll('.dashboard-tabs .tab-item').forEach(item => item.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                    this.classList.add('active');
+                    const targetTab = this.getAttribute('data-tab');
+                    document.getElementById(targetTab + '-content').classList.add('active');
+                });
+            });
+
+            document.querySelector('.btn-update-token').addEventListener('click', function() { alert('Token atualizado (simulação)!'); });
+        }
+
+        // Inicializa o Dashboard
+        initializeDashboard();
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "name": "painel-bots",
+  "version": "1.0.0",
+  "description": "Painel para gerenciar múltiplos bots de ticket via site",
+  "main": "backend/server.cjs",
+  "scripts": {
+    "start": "node backend/server.cjs",
+    "dev": "nodemon backend/server.cjs"
+  },
+  "keywords": [
+    "painel",
+    "bots",
+    "dashboard",
+    "nodejs",
+    "tickets"
+  ],
+  "author": "Snix Solutions",
+  "license": "MIT",
+  "dependencies": {
+    "axios": "^1.13.2",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "node-fetch": "^3.3.2",
+    "passport": "^0.7.0",
+    "passport-discord": "^0.1.4",
+    "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

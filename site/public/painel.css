@@ -1,0 +1,875 @@
+/* Importar uma fonte moderna e profissional */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap');
+
+:root {
+    --primary-color: #f0f0f0; /* Branco Suave */
+    --secondary-color: #000000; /* Preto Principal */
+    --background-dark: #0a0a0a; /* Fundo Levemente mais escuro */
+    --card-bg: #111111; /* Fundo dos cards (Site) */
+    --border-color: #333333; /* Cinza Escuro para bordas (Site) */
+    --accent-color: #00ffff; /* Ciano/Azul Elétrico (mais moderno) */
+    --text-light: #cccccc;
+
+    /* Variáveis para o Dashboard (Fundo Preto/Neutro) */
+    --dashboard-bg-color: #0a0a0a; 
+    --dashboard-card-bg: #1a1a1a; 
+    --dashboard-border-color: #333333; 
+    --dashboard-text-color: #e0e0e0; 
+    --dashboard-secondary-text: #a0a0a0; 
+    
+    /* Variáveis de Status */
+    --status-online: #4CAF50; /* Verde */
+    --status-offline: #f44336; /* Vermelho */
+    --status-warning: #ff9800; /* Laranja */
+    --status-info: #2196F3; /* Azul */
+}
+
+/* Reset Básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    line-height: 1.6;
+    transition: background-color 0.4s ease;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 0;
+}
+
+a {
+    color: var(--primary-color);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+/* Estilo dos Botões do Site Principal */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 50px; 
+    font-weight: 600;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5); 
+}
+
+.btn-primary {
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    border-color: var(--accent-color);
+}
+
+.btn-primary:hover {
+    background-color: transparent;
+    color: var(--accent-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 20px var(--accent-color); 
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color);
+    border-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+/* Botão de Login no Header do Site */
+.btn-login {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    padding: 8px 18px;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+.btn-login:hover {
+    background-color: var(--accent-color);
+    color: var(--secondary-color);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+
+/* --- Cabeçalho (Site Principal) --- */
+header {
+    background-color: rgba(0, 0, 0, 0.9);
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 15px 0;
+}
+
+.logo {
+    font-size: 1.8em;
+    font-weight: 700;
+}
+/* Estilo "Snix Solutions" como na imagem para o site principal */
+.logo::first-letter {
+    color: var(--accent-color);
+}
+
+
+nav {
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    margin-left: 25px;
+    font-size: 0.95em;
+    font-weight: 400;
+}
+
+/* Seção Principal (Hero) do Site */
+.hero-section {
+    padding: 120px 0 100px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-section h2 {
+    font-size: 1.4em;
+    font-weight: 300;
+    margin-bottom: 10px;
+    color: var(--text-light);
+}
+
+.hero-section h1 {
+    font-size: 4em;
+    margin-bottom: 30px;
+    letter-spacing: -1px;
+}
+
+.hero-section h1 strong {
+    color: var(--accent-color);
+}
+
+.hero-section p {
+    font-size: 1.05em;
+    max-width: 750px;
+    margin: 0 auto 50px;
+    color: var(--text-light);
+}
+
+.hero-actions .btn {
+    margin: 0 15px;
+}
+
+/* --- Seção de Recursos (Features) do Site --- */
+.features-section {
+    padding: 80px 0;
+    text-align: center;
+    background-color: var(--background-dark);
+}
+
+.features-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 60px;
+}
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.feature-card {
+    background-color: var(--card-bg);
+    padding: 40px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    text-align: left;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.feature-card:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-5px); 
+    box-shadow: 0 10px 25px rgba(0, 255, 255, 0.15); 
+}
+
+.feature-card h3 {
+    color: var(--primary-color); 
+    font-size: 1.6em;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.feature-card p {
+    color: var(--text-light);
+}
+
+/* --- Seção de Demonstração (Imagens) do Site --- */
+.demo-section {
+    padding: 80px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+.demo-section h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+.demo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.demo-image-card {
+    background-color: var(--card-bg);
+    padding: 10px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.demo-image-card:hover {
+    border-color: var(--accent-color);
+    transform: scale(1.02);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+}
+
+.demo-image-card a {
+    display: block;
+    line-height: 0;
+}
+
+.demo-image-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+    display: block;
+    cursor: pointer;
+    border: none;
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+.demo-image-card img:hover {
+    opacity: 1;
+}
+
+.demo-image-card p {
+    margin-top: 10px;
+    font-size: 0.9em;
+    color: var(--text-light);
+    padding: 5px 0;
+}
+
+
+/* Rodapé do Site */
+footer {
+    background-color: var(--secondary-color);
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid var(--border-color);
+}
+
+footer a {
+    color: var(--accent-color);
+}
+
+
+/* ==================================== */
+/* --- DASHBOARD STYLES (PAINEL.HTML) --- */
+/* ==================================== */
+
+body.dashboard-body {
+    background-color: var(--dashboard-bg-color); /* Fundo preto/cinza escuro */
+    color: var(--dashboard-text-color);
+    min-height: 100vh;
+}
+
+.dashboard-container {
+    width: 95%;
+    max-width: 1400px;
+    margin: 20px auto;
+    padding: 0;
+}
+
+/* --- Navbar do Dashboard --- */
+.dashboard-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: #1a1a1a; 
+    border-bottom: 1px solid #3d3d3d; 
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-left .navbar-logo {
+    font-size: 1.6em;
+    font-weight: 700;
+    color: var(--primary-color); 
+}
+/* Estilo "Snix Solutions" como na imagem para o dashboard */
+.navbar-left .navbar-logo span.app-label {
+    font-weight: 700; 
+    color: var(--primary-color);
+    margin-left: 0; 
+}
+.navbar-left .navbar-logo::first-letter {
+    color: var(--accent-color); 
+}
+
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-right .nav-link {
+    color: var(--dashboard-secondary-text); 
+    font-size: 0.95em;
+    transition: color 0.3s ease;
+}
+.navbar-right .nav-link:hover {
+    color: var(--accent-color);
+}
+
+/* Estilos de Perfil CORRIGIDOS */
+.profile-dropdown {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 8px;
+    color: var(--dashboard-secondary-text);
+}
+/* Avatar do usuário (imagem carregada pelo JS) */
+.profile-dropdown .user-avatar-only {
+    font-size: 1.6em;
+    color: var(--accent-color); 
+    width: 40px; 
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    transition: border-color 0.3s ease;
+    cursor: pointer; /* Garante que é clicável */
+    border: 2px solid transparent; /* Adiciona borda transparente */
+}
+/* Placeholder de perfil (se o JS falhar ou antes de carregar) */
+.profile-dropdown .profile-icon {
+    font-size: 1.6em;
+    color: #4e5ad0; /* Cor azul/preto, como o usuário descreveu */
+}
+
+.user-avatar-only.active {
+    border-color: var(--accent-color);
+}
+
+/* A seta (dropdown-arrow) pode ser mantida, mas foi removida do HTML no painel.html final */
+.profile-dropdown .dropdown-arrow {
+    font-size: 0.7em;
+    transition: transform 0.3s ease;
+}
+.user-avatar-only.active + .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+
+.user-dropdown {
+    position: absolute;
+    top: 100%; /* Abaixo do ícone */
+    right: 0;
+    background-color: var(--dashboard-card-bg);
+    border: 1px solid var(--dashboard-border-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    padding: 10px 0;
+    min-width: 180px;
+    z-index: 10;
+    display: none; /* Escondido por padrão, ativado pelo JS */
+    flex-direction: column;
+    margin-top: 10px;
+    /* Adiciona animação de aparecimento suave */
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.user-dropdown.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.user-dropdown a, .username-display {
+    padding: 8px 15px;
+    color: var(--dashboard-text-color);
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-dropdown a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: var(--accent-color);
+}
+.username-display {
+    font-weight: 600;
+    color: var(--accent-color);
+    border-bottom: 1px solid var(--dashboard-border-color);
+    margin-bottom: 5px;
+}
+.logout-link {
+    color: var(--status-offline) !important; 
+}
+.logout-link:hover {
+    background-color: rgba(244, 67, 54, 0.1) !important; 
+}
+
+
+/* --- Bloco Superior do Bot (Bot Status Panel) --- */
+/* O card de status agora ocupará o espaço total */
+.bot-status-panel {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--dashboard-card-bg); 
+    padding: 25px 30px;
+    border-radius: 10px;
+    border: 1px solid var(--dashboard-border-color); 
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+    margin-top: 30px; /* Adicionado para afastar da navbar */
+    margin-bottom: 30px;
+}
+
+.bot-info-main {
+    display: flex;
+    align-items: center;
+}
+
+.bot-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    overflow: hidden;
+    margin-right: 15px;
+    border: 2px solid var(--accent-color);
+    flex-shrink: 0; 
+    background-color: var(--secondary-color); 
+}
+
+.mini-bot-avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.bot-details h3 {
+    font-size: 1.3em;
+    color: var(--dashboard-text-color);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.bot-status-indicator {
+    margin-left: 10px;
+    font-size: 0.9em; 
+    font-weight: 600;
+}
+.bot-status-indicator i {
+    margin-right: 5px;
+}
+
+/* Estilos de Status do Bot */
+.status-online {
+    color: var(--status-online); /* Verde */
+}
+
+.status-offline {
+    color: var(--status-offline); /* Vermelho */
+}
+
+.status-restarting {
+    color: #f4d03f; /* Amarelo */
+}
+
+.status-unknown {
+    color: #9e9e9e; /* Cinza */
+}
+
+.app-id, .last-action {
+    font-size: 0.85em;
+    color: var(--dashboard-secondary-text);
+}
+
+/* NOVO ESTILO: Tempo Ligado */
+.uptime-info {
+    font-size: 0.85em;
+    color: var(--status-info); /* Azul para destaque */
+    margin-top: 5px;
+    font-weight: 600;
+}
+
+.bot-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-dashboard-control {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.btn-primary { /* Ligar */
+    background-color: var(--status-online);
+    color: var(--secondary-color);
+}
+.btn-primary:hover {
+    background-color: #388E3C;
+}
+
+.btn-restart {
+    background-color: transparent;
+    border-color: #f4d03f; 
+    color: #f4d03f;
+}
+.btn-restart:hover {
+    background-color: #f4d03f;
+    color: var(--dashboard-card-bg); 
+}
+
+.btn-desligar { /* Desligar */
+    background-color: transparent;
+    border-color: var(--status-offline); 
+    color: var(--status-offline);
+}
+.btn-desligar:hover {
+    background-color: var(--status-offline);
+    color: var(--dashboard-card-bg); 
+}
+
+/* --- Abas de Navegação --- */
+.dashboard-tabs {
+    display: flex;
+    border-bottom: 1px solid var(--dashboard-border-color);
+    margin-bottom: 30px;
+}
+
+.tab-item {
+    padding: 12px 25px;
+    color: var(--dashboard-secondary-text);
+    font-weight: 600;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    margin-right: 15px;
+}
+
+.tab-item i {
+    margin-right: 8px;
+}
+
+.tab-item:hover {
+    color: var(--accent-color);
+}
+
+.tab-item.active {
+    color: var(--accent-color);
+    border-bottom-color: var(--accent-color);
+}
+
+/* Conteúdo das Abas */
+.tab-content {
+    display: none;
+}
+.tab-content.active {
+    display: block;
+}
+
+
+/* --- Cards Gerais do Dashboard --- */
+.card.dashboard-card {
+    background-color: var(--dashboard-card-bg);
+    padding: 25px;
+    border-radius: 10px;
+    border: 1px solid var(--dashboard-border-color);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05); 
+    padding-bottom: 15px;
+}
+
+.card-header .card-icon {
+    font-size: 1.5em;
+    color: var(--accent-color);
+    margin-right: 10px;
+}
+
+.card.dashboard-card h3 {
+    font-size: 1.3em;
+    color: var(--dashboard-text-color);
+    margin-bottom: 0; 
+    flex-grow: 1; 
+}
+
+/* --- Card de Token --- */
+.dashboard-content-grid-single-column {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: 30px;
+}
+
+.token-card .card-body {
+    padding-top: 0;
+}
+
+.token-input-wrapper {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.token-input {
+    width: 100%;
+    padding: 12px 40px 12px 15px; 
+    border-radius: 8px;
+    border: 1px solid var(--dashboard-border-color);
+    background-color: var(--secondary-color); 
+    color: var(--dashboard-text-color);
+    font-size: 0.95em;
+    transition: border-color 0.3s ease;
+}
+
+.token-input:focus {
+    border-color: var(--accent-color);
+    outline: none;
+}
+
+.show-token {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--dashboard-secondary-text);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.show-token:hover {
+    color: var(--accent-color);
+}
+
+.btn-dashboard-primary {
+    background-color: var(--accent-color); 
+    color: var(--secondary-color);
+    padding: 12px 25px;
+    border-radius: 8px;
+    border: none;
+    font-size: 1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+.btn-dashboard-primary:hover {
+    background-color: #00e6e6; 
+}
+
+/* --- Estilos da Aba "Adicionar Bot" --- */
+.invite-bot-wrapper {
+    text-align: center;
+    padding: 20px;
+}
+
+.invite-text {
+    font-size: 1.1em;
+    color: var(--dashboard-secondary-text);
+    margin-bottom: 20px;
+}
+
+.invite-note {
+    font-size: 0.85em;
+    color: var(--dashboard-secondary-text);
+    margin-top: 25px;
+    opacity: 0.7;
+}
+
+.loading-message, .error-message {
+    font-size: 1em;
+    color: var(--dashboard-secondary-text);
+    margin-top: 10px;
+    padding: 20px 0;
+}
+.loading-message i, .error-message i {
+    margin-right: 5px;
+}
+.error-message {
+    color: var(--status-offline);
+}
+
+.btn-invite-bot {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 30px;
+    font-size: 1.1em;
+    background-color: #5865f2; /* Cor do Discord */
+    color: white;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.2s;
+    border: none;
+    text-decoration: none;
+}
+
+.btn-invite-bot:hover {
+    background-color: #4e5ad0;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+
+/* --- Estilo para Notificações (Pop-up) --- */
+
+.notification-container {
+    position: fixed;
+    bottom: 20px; 
+    right: 20px; 
+    z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse; 
+}
+
+.notification {
+    background-color: #333;
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+    transform: translateX(100%);
+    min-width: 300px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification-icon {
+    margin-right: 10px;
+    font-size: 18px;
+}
+
+/* Cores de status */
+.notification.success {
+    background-color: var(--status-online); /* Verde */
+}
+
+.notification.error {
+    background-color: var(--status-offline); /* Vermelho */
+}
+
+.notification.info {
+    background-color: var(--status-info); /* Azul */
+}
+
+.notification.warning {
+    background-color: var(--status-warning); /* Laranja */
+}
+
+/* --- Responsividade --- */
+@media (max-width: 768px) {
+    /* Site Principal */
+    .hero-section h1 {
+        font-size: 3em;
+    }
+    .hero-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .hero-actions .btn {
+        margin: 0;
+    }
+    .feature-grid {
+        gap: 20px;
+    }
+
+    /* Dashboard */
+    .dashboard-navbar {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 15px 20px;
+    }
+    .navbar-right {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .bot-status-panel {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 20px;
+    }
+    .bot-controls {
+        width: 100%;
+        justify-content: center;
+    }
+    
+    .dashboard-tabs {
+        overflow-x: auto;
+        white-space: nowrap;
+        justify-content: initial;
+        padding-bottom: 10px;
+    }
+    .tab-item {
+        flex-shrink: 0;
+    }
+}
